@@ -11,6 +11,14 @@ Each instantiable subtype of `IfcMaterialDefinition` may have material propertie
 
 `IfcMaterialDefinition`|--> [`IfcMaterial`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterial.htm), [`IfcMaterialConstituent`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialconstituent.htm), [`IfcMaterialConstituentSet`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialconstituentset.htm), [`IfcMaterialLayer`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmateriallayer.htm), [`IfcMaterialLayerSet`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmateriallayerset.htm), [`IfcMaterialProfile`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofile.htm), [`IfcMaterialProfileSet`](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofileset.htm)
 
+> [**IfcMaterialClassificationRelationship**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialclassificationrelationship.htm)
+
+> [**IfcMaterialProperties**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialproperties.htm)
+
+> [**IfcMaterialRelationship**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialrelationship.htm)
+
+> [**IfcMlsTotalThickness**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmlstotalthickness.htm)
+
 ### [IfcMaterial](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterial.htm)
 
 `IfcMaterial` is a homogeneous or inhomogeneous substance that can be used to form elements (physical products or their components).
@@ -28,7 +36,7 @@ An `IfcMaterial` may also have presentation information associated. Such present
 
 ### [IfcMaterialConstituentSet](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialconstituentset.htm)
 
-`IfcMaterialConstituentSet` is a collection of individual material constituents, each assigning a material to a part of an element. The parts are only identified by a keyword (as opposed to an `IfcMaterialLayerSet` or I`fcMaterialProfileSet` where each part has an individual shape parameter (layer thickness or layer profile)).
+`IfcMaterialConstituentSet` is a collection of individual material constituents, each assigning a material to a part of an element. The parts are only identified by a keyword (as opposed to an `IfcMaterialLayerSet` or `IfcMaterialProfileSet` where each part has an individual shape parameter (layer thickness or layer profile)).
 
 ### [IfcMaterialLayer](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmateriallayer.htm)
 
@@ -48,11 +56,18 @@ The Material Layer Set Base (MlsBase) describes the imaginary axis along which t
 
 ![Material layer set](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/figures/ifcmateriallayerset-01.png)
 
+> [**IfcMaterialLayerSetUsage**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmateriallayersetusage.htm)
+
 ### [IfcMaterialProfile](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofile.htm)
 
 `IfcMaterialProfile` is a single and identifiable cross section of an element which is constructed of a number of profiles (one or more).
+
+> [**IfcMaterialProfileWithOffsets**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofilewithoffsets.htm)
 
 ### [IfcMaterialProfileSet](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofileset.htm)
 
 The `IfcMaterialProfileSet` is a designation by which individual material(s) of a prismatic element (for example, beam or column) constructed of a single or multiple material profiles is known.
 
+> [**IfcMaterialProfileSetUsage**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofilesetusage.htm)
+
+> [**IfcMaterialProfileSetUsageTapering**](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialprofilesetusagetapering.htm)
