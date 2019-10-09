@@ -138,3 +138,99 @@ The `IfcMaterialProfileSet` is a designation by which individual material(s) of 
 > [Pset_MaterialWoodBasedBeam](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/pset/pset_materialwoodbasedbeam.htm)
 
 > [Pset_MaterialWoodBasedPanel](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/pset/pset_materialwoodbasedpanel.htm)
+
+***
+
+# Covering
+
+## [IfcCovering](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/link/ifccovering.htm)
+
+A covering is an element which covers some part of another element and is fully dependent on that other element. The `IfcCovering` defines the occurrence of a covering type, that (if given) is expressed by the `IfcCoveringType`.
+
+Coverings are elements with relationships to the covered element and the space on the other side, they may contain openings, assigned by `IfcRelVoidsElement`, material information, assigned by `IfcRelAssociatesMaterial`, and others.
+
+Coverings can be assigned to
+* a space represented by `IfcSpace`
+  * using the inverse relationship _CoversSpaces_ pointing to `IfcRelCoversSpaces`. The space is then accessible via `IfcRelCoversSpaces.RelatedSpace`. It defines to which space a covering is facing towards.
+* a space boundary represented by `IfcRelSpaceBoundary`
+  * using the inverse relationship _ProvidesBoundaries_ pointing to `IfcRelSpaceBoundary`. The space is then accessible via `IfcRelSpaceBoundary.RelatingSpace`.
+* a building element represented by `IfcBuildingElement`
+  * using the inverse relationship _Covers_ pointing to `IfcRelCoversBldgElements`. The building element is then accessible via `IfcRelCoversBldgElements.RelatingBuildingElement`.
+
+The following guideline shall apply:
+* (default) if the space has coverings that may not have their own shape representation and no defined relationships to the building elements they cover, then the `IfcCovering` shall be assigned to `IfcSpace` using the `IfcRelCoversSpaces` relationship,
+* if the space has coverings that have an own shape representation and the space has defined space boundaries, then the covering, which relates to that space, shall be contained in the space using `IfcRelContainedInSpatialStructure`. It may be assigned to the space boundaries using the `IfcRelSpaceBoundary`.
+* if the covering does not relate to a space, then the covering should be assigned to the building element or a distribution element using the `IfcRelCoversBldgElements` relationship.
+
+> [**IfcCoveringType**](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedbldgelements/lexical/ifccoveringtype.htm)
+
+## Property Sets
+
+> [Pset_CoveringCommon](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedbldgelements/pset/pset_coveringcommon.htm)
+
+> [Pset_EnvironmentalImpactIndicators](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcproductextension/pset/pset_environmentalimpactindicators.htm)
+
+> [Pset_EnvironmentalImpactValues](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcproductextension/pset/pset_environmentalimpactvalues.htm)
+
+> [Pset_Condition](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedfacilitieselements/pset/pset_condition.htm)
+
+> [Pset_ManufacturerOccurrence](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedfacilitieselements/pset/pset_manufactureroccurrence.htm)
+
+> [Pset_ManufacturerTypeInformation](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedfacilitieselements/pset/pset_manufacturertypeinformation.htm)
+
+> [Pset_ServiceLife](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedfacilitieselements/pset/pset_servicelife.htm)
+
+> [Pset_Warranty](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedfacilitieselements/pset/pset_warranty.htm)
+
+## Quantity Sets
+
+> [Qto_CoveringBaseQuantities](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcsharedbldgelements/qset/qto_coveringbasequantities.htm)
+
+***
+
+# Finish
+
+## [IfcSurfaceFeature](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcstructuralelementsdomain/lexical/ifcsurfacefeature.htm)
+
+A surface feature is a modification at (onto, or into) of the surface of an element. Parts of the surface of the entire surface may be affected. The volume and mass of the element may be increased, remain unchanged, or be decreased by the surface feature, depending on manufacturing technology. However, any increase or decrease of volume is small compared to the total volume of the element.
+
+The standard use of instances of `IfcSurfaceFeature` is as a part of element type objects (instances of subtypes of `IfcElementType`). The part–whole relationship is established by an aggregation relationship object, expressing the decomposition of an element type into one or more additive elements (element parts) and zero or more feature elements.
+
+### Containment Use Definition:
+Surface features shall have no spatial containment relationship to the spatial structure since they are dependent on element types without spatial containment relationships or on an element occurrence with own spatial containment relationship
+* The `SELF\IfcElement.ContainedInStructure` relationship shall be NIL.
+
+### Geometry use definition:
+The geometric representation of `IfcSurfaceFeatureElement` is given by the `IfcProductDefinitionShape`, allowing multiple geometric representation.
+
+**Local Placement**
+
+The local placement for `IfcSurfaceFeatureElement` is defined in its supertype `IfcProduct`. It is defined by the `IfcLocalPlacement`, which defines the local coordinate system that is referenced by all geometric representations.
+* In case of features which are part of an element type, absolute placement into the type object's implied coordinate system shall be used.
+* In case of features which are voiding an element occurrence, the _PlacementRelTo_ relationship of IfcLocalPlacement shall point to the local placement of the respective element.
+
+**Shape representation**
+
+Different shape representations may be used, depending on the nature of the feature and information requirements:
+
+* Symbolic representation, such as the two-dimensional bounding box of a tag.
+* A geometric set representing the geometric items of a mark.
+* Surface representations of treated parts of the element surface by means of `IfcShellBasedSurfaceModel`. The faces within the surface model may be included into a B-Rep model within a representation map of the parent element type.
+
+Higher-level parameters (geometric and non-geometric) may be provided by property sets based on local agreements.
+
+## Property Sets
+
+> [Pset_EnvironmentalImpactIndicators](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcproductextension/pset/pset_environmentalimpactindicators.htm)
+
+> [Pset_EnvironmentalImpactValues](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcproductextension/pset/pset_environmentalimpactvalues.htm)
+
+> [Pset_Condition](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcsharedfacilitieselements/pset/pset_condition.htm)
+
+> [Pset_ManufacturerOccurrence](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcsharedfacilitieselements/pset/pset_manufactureroccurrence.htm)
+
+> [Pset_ManufacturerTypeInformation](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcsharedfacilitieselements/pset/pset_manufacturertypeinformation.htm)
+
+> [Pset_ServiceLife](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcsharedfacilitieselements/pset/pset_servicelife.htm)
+
+> [Pset_Warranty](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_1/FINAL/HTML/schema/ifcsharedfacilitieselements/pset/pset_warranty.htm)
