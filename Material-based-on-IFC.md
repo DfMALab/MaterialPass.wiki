@@ -21,7 +21,9 @@ The following material properties and information sets can be assigned to an `If
 * Material presentation in shape models (e.g. by color, hatching, rendering);
 * Relation to the ingredients of a material composite.
 
-## [IfcMaterialSelect](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialselect.htm)
+### [IfcMaterialSelect](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifcmaterialselect.htm)
+
+`IfcMaterialSelect` provides selection of either a material definition or a material usage definition that can be assigned to an element, a resource or another entity within this specification
 
 > [IfcCardinalPointReference](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/schema/ifcmaterialresource/lexical/ifclayersetdirectionenum.htm)
 
