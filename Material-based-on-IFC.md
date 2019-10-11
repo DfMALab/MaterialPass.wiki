@@ -31,6 +31,19 @@ The following material properties and information sets can be assigned to an `If
 
 `IfcMaterialSelect` provides selection of either a material definition or a material usage definition that can be assigned to an element, a resource or another entity within this specification
 
+* IfcMaterialDefinition
+  * IfcMaterial
+  * IfcMaterialLayer
+  * IfcMaterialLayerSet
+  * IfcMaterialProfile
+  * IfcMaterialProfileSet
+  * IfcMaterialConstituent
+  * IfcMaterialConstituentSet
+* IfcMaterialUsageDefinition
+  * IfcMaterialLayerSetUsage
+  * IfcMaterialProfileSetUsage
+* IfcMaterialList
+
 ## [IfcMaterialDefinition](http://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/link/ifcmaterialdefinition.htm)
 
 `IfcMaterialDefinition` is a general supertype for all material related information items in IFC that have common material related properties that may include association of material with some shape parameters or assignments to identified parts of a component.
