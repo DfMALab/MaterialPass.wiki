@@ -15,6 +15,30 @@ Characterization:
 * Processing
 * Performance 
 
+Workflow:
+1. Product Design -> Properties <--> Performance
+2. Product Engineering -> Properties <--> Performance
+3. Original Equipment Manufacturer (OEM) -> Properties <--> Structure
+4. Suppliers -> Structure <--> Processing
+
+Materials:
+* Metals
+* Ceramics
+* Polymers
+* Biomaterials
+* Geomaterials
+* Joints
+
+Material Models:
+* Astronomical Scale
+* Geoscale
+* Structural Scale
+* Macroscale
+* Mesoscale
+* Microscale
+* Nanoscale
+* Electronic Scale
+
 [Integrated Computational Materials Engineering (ICME)](https://en.wikipedia.org/wiki/Integrated_computational_materials_engineering)
 
 [ICME cyberinfrastructure](https://en.wikipedia.org/wiki/ICME_cyberinfrastructure)
