@@ -16,10 +16,10 @@ Characterization:
 * Performance 
 
 Workflow:
-1. Product Design -> Properties <--> Performance
-2. Product Engineering -> Properties <--> Performance
-3. Original Equipment Manufacturer (OEM) -> Properties <--> Structure
-4. Suppliers -> Structure <--> Processing
+* Product Design -> Properties <--> Performance
+* Product Engineering -> Properties <--> Performance
+* Original Equipment Manufacturer (OEM) -> Properties <--> Structure
+* Suppliers -> Structure <--> Processing
 
 Materials:
 * Metals
