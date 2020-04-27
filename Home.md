@@ -1,3 +1,6 @@
+Part --> Assembly --> System
+
+
 GFX: https://gfxfundamentals.org
 
 ### Implicit Modeling
